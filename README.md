@@ -59,7 +59,11 @@ The popup: ![Popup](docs/screenshots/07-popup.png)
 
 The complete list, including what is *not* supported, is in [docs/FEATURES.md](docs/FEATURES.md).
 
-## Install (from this repository)
+## Install
+
+Install Rowlio from the [Chrome Web Store](https://chromewebstore.google.com/detail/edfbobhhldmnmagjbckplbffcilnffhb).
+
+### Build from this repository
 
 Requirements: Node.js 20.19+ and Chrome 120+.
 
@@ -85,9 +89,6 @@ npm run package
 ```
 
 This writes `release/rowlio-<version>.zip`.
-
-The same archive is offered for download on the website (below), for people who want to
-install it without building.
 
 ## Using it
 
@@ -130,9 +131,8 @@ committed [`vercel.json`](vercel.json) tells Vercel to skip dependency installat
 `node scripts/website.mjs` and serve `website-dist/`; no settings need to be changed in
 the dashboard. If the Vercel project's Root Directory is set to `website` instead,
 `website/vercel.json` does the same job from there (it needs Vercel's default "include
-files outside the root directory" setting left on). The download on the site is `website/downloads/rowlio-<version>.zip`,
-which `npm run package` followed by `npm run website` refreshes. Commit it after a
-release. This deployment has not been run from here: the build was verified locally only.
+files outside the root directory" setting left on). Install buttons on the site link to the Chrome Web Store listing
+(`urls.store` in `brand.config.json`); the site hosts no extension archive. This deployment has not been run from here: the build was verified locally only.
 
 ## Development
 

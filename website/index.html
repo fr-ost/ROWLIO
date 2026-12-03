@@ -50,7 +50,7 @@
       <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="Sound effects" title="Sound effects">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg>
       </button>
-      <a class="btn btn-primary btn-sm" href="{{zip}}" data-sfx="success" download>Download</a>
+      <a class="btn btn-primary btn-sm" href="{{storeUrl}}" data-sfx="success" target="_blank" rel="noopener">Add to Chrome</a>
     </div>
   </header>
 
@@ -61,14 +61,14 @@
       <h1 class="reveal">Turn any webpage into <span class="grad">structured data.</span></h1>
       <p class="lead reveal">{{name}} is a Chrome extension that extracts tables, product listings, links, images and metadata from the page you are on, lets you clean the rows, and exports them to CSV, Excel, JSON and more. Nothing ever leaves your browser.</p>
       <div class="cta reveal">
-        <a class="btn btn-primary btn-lg magnetic" href="{{zip}}" data-sfx="success" download>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-          Download for Chrome
-          <small>v{{version}} · {{zipSize}}</small>
+        <a class="btn btn-primary btn-lg magnetic" href="{{storeUrl}}" data-sfx="success" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h7.8M9 13.8 5 7.2M15 13.8 11.2 20.9"/></svg>
+          Add to Chrome
+          <small>Free · v{{version}}</small>
         </a>
         <a class="btn btn-ghost btn-lg" href="#how">See how it works <span class="arrow">→</span></a>
       </div>
-      <p class="fine reveal">Works in Chrome 120+ and other Chromium browsers. Chrome Web Store listing coming soon.</p>
+      <p class="fine reveal">Installs from the Chrome Web Store. Works in Chrome 120 and newer.</p>
 
       <div class="stage reveal" id="stage">
         <div class="chip chip-a">CSV</div>
@@ -229,10 +229,10 @@
         <h2 id="install-title">Get {{name}} running.</h2>
       </div>
       <ol class="steps">
-        <li class="reveal"><b>1</b><div><strong>Download and unzip</strong><p><a href="{{zip}}" data-sfx="success" download>Download {{name}} v{{version}}</a> and unzip it to a folder you will keep.</p></div></li>
-        <li class="reveal"><b>2</b><div><strong>Open the extensions page</strong><p>Go to <code>chrome://extensions</code> and switch on <em>Developer mode</em>.</p></div></li>
-        <li class="reveal"><b>3</b><div><strong>Load it</strong><p>Click <em>Load unpacked</em> and choose the unzipped folder.</p></div></li>
-        <li class="reveal"><b>4</b><div><strong>Pin and click</strong><p>Pin {{name}} to the toolbar, open any webpage and click the icon.</p></div></li>
+        <li class="reveal"><b>1</b><div><strong>Open the store page</strong><p>Go to <a href="{{storeUrl}}" data-sfx="success" target="_blank" rel="noopener">{{name}} in the Chrome Web Store</a>.</p></div></li>
+        <li class="reveal"><b>2</b><div><strong>Add it</strong><p>Click <em>Add to Chrome</em>, then <em>Add extension</em> to confirm.</p></div></li>
+        <li class="reveal"><b>3</b><div><strong>Pin it</strong><p>Click the puzzle icon in the toolbar and pin {{name}}.</p></div></li>
+        <li class="reveal"><b>4</b><div><strong>Click the icon</strong><p>Open any webpage and click the {{name}} icon to see what it contains.</p></div></li>
       </ol>
     </section>
 
@@ -268,9 +268,9 @@
     <!-- Final CTA -->
     <section class="final reveal">
       <h2>Stop copying and pasting. <span class="grad">Start extracting.</span></h2>
-      <a class="btn btn-primary btn-lg magnetic" href="{{zip}}" data-sfx="success" download>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-        Download {{name}} free
+      <a class="btn btn-primary btn-lg magnetic" href="{{storeUrl}}" data-sfx="success" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h7.8M9 13.8 5 7.2M15 13.8 11.2 20.9"/></svg>
+        Add {{name}} to Chrome
       </a>
       <p class="fine">{{motto}}</p>
     </section>

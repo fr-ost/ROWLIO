@@ -70,14 +70,14 @@ third-party requests. `scripts/website.mjs`:
 1. copies `website/` to `website-dist/`, replacing `{{tokens}}` in `.html` files with
    values from `brand.config.json` and `package.json` (an unknown token fails the build);
 2. copies `docs/screenshots/` to `assets/screens/` and `public/icons/` to `assets/icons/`;
-3. if `release/rowlio-<version>.zip` exists, copies it over `website/downloads/` so the
-   site always offers the latest package.
+3. renders the blog and the plain pages, and writes the sitemap, robots.txt and RSS feed.
+
+Install buttons link to the Chrome Web Store listing (`urls.store` in
+`brand.config.json`). The site hosts no extension archive.
 
 `vercel.json` makes a root deployment work without dashboard settings: no install step,
 build command `node scripts/website.mjs`, output directory `website-dist`, clean URLs and
-a few security headers. Because Vercel does not run `npm run package`, the archive in
-`website/downloads/` is **committed**; refresh it with `npm run package && npm run
-website` when releasing.
+a few security headers.
 
 ## Look and feel
 
@@ -176,8 +176,7 @@ at startup, and generate `_locales/<lang>/messages.json` in `scripts/build.mjs`.
 3. `npm run verify`
 4. `npm audit`
 5. Work through the manual checklist in [TESTING.md](TESTING.md).
-6. `npm run package`, then `npm run website`, and commit the refreshed
-   `website/downloads/rowlio-<version>.zip`.
+6. `npm run package`
 7. Upload `release/rowlio-<version>.zip` in the Chrome Web Store developer dashboard and
    complete the listing from
    [CHROME_WEB_STORE_LISTING.md](CHROME_WEB_STORE_LISTING.md).

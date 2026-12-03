@@ -125,10 +125,18 @@ test.describe('website', () => {
     expect(requests.filter((url) => !url.startsWith('file:'))).toEqual([]);
     expect(errors).toEqual([]);
 
-    const download = page.getByRole('link', { name: /Download for Chrome/ });
-    const href = await download.getAttribute('href');
-    expect(href).toMatch(/^downloads\/rowlio-\d+\.\d+\.\d+\.zip$/);
-    expect(fs.existsSync(path.join(dist, href!))).toBe(true);
+    // Installing goes through the Chrome Web Store; the site hosts no extension archive.
+    const store = 'https://chromewebstore.google.com/detail/edfbobhhldmnmagjbckplbffcilnffhb';
+    const install = page.locator('.hero').getByRole('link', { name: /Add to Chrome/ });
+    await expect(install).toHaveAttribute('href', store);
+    await expect(install).toHaveAttribute('target', '_blank');
+    await expect(install).toHaveAttribute('rel', /noopener/);
+    expect(fs.existsSync(path.join(dist, 'downloads'))).toBe(false);
+    for (const file of fs.readdirSync(dist, { recursive: true }).map(String)) {
+      expect(file.endsWith('.zip'), file).toBe(false);
+      if (file.endsWith('.html')) expect(fs.readFileSync(path.join(dist, file), 'utf8'), file).not.toMatch(/\.zip|Load unpacked|\bdownload>/);
+      if (file.endsWith('.html') && file !== 'privacy.html') expect(fs.readFileSync(path.join(dist, file), 'utf8'), file).toContain(`href="${store}"`);
+    }
 
     // Every image on the page exists and loads.
     const broken = await page.evaluate(async () => {

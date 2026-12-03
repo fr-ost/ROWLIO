@@ -7,8 +7,7 @@
 //     through ./website/_templates into /blog and /blog/<slug>;
 //   • writes structured data (JSON-LD), sitemap.xml, robots.txt and an RSS feed;
 //   • adds the product screenshots and icons;
-//   • includes the extension archive from ./website/downloads (refreshed from ./release
-//     whenever `npm run package` has been run locally).
+//   • links every install button to the Chrome Web Store listing (brand.config.json).
 //
 //   node scripts/website.mjs            build
 //   node scripts/website.mjs --serve    build, then preview on http://127.0.0.1:4321
@@ -28,25 +27,14 @@ const brand = JSON.parse(await fs.readFile(path.join(root, 'brand.config.json'),
 
 const exists = (file) => fs.access(file).then(() => true, () => false);
 
-// Keep the committed download in step with the latest local package, when there is one.
-const zipName = `${brand.filePrefix}-${pkg.version}.zip`;
-const released = path.join(root, 'release', zipName);
-const downloads = path.join(src, 'downloads');
-if (await exists(released)) {
-  await fs.mkdir(downloads, { recursive: true });
-  for (const file of await fs.readdir(downloads)) if (file.endsWith('.zip')) await fs.rm(path.join(downloads, file));
-  await fs.copyFile(released, path.join(downloads, zipName));
-}
-const available = (await exists(downloads)) ? (await fs.readdir(downloads)).filter((file) => file.endsWith('.zip')).sort() : [];
-const zip = available.includes(zipName) ? zipName : (available[available.length - 1] ?? '');
-if (!zip) console.warn('[website] no extension archive in website/downloads – run `npm run package` first');
-const zipSize = zip ? `${Math.round((await fs.stat(path.join(downloads, zip))).size / 1024)} KB` : '';
-
 // Public address of the site (no trailing slash): canonical links, sitemap and robots.txt.
 const siteUrl = String(brand.urls.website || '').replace(/\/+$/, '');
 if (!siteUrl) throw new Error('brand.config.json: urls.website is required to build the website');
 
-const version = zip ? zip.replace(`${brand.filePrefix}-`, '').replace('.zip', '') : pkg.version;
+// The extension is installed from the Chrome Web Store; the site only links to its listing.
+const storeUrl = String(brand.urls.store || '');
+if (!/^https:\/\/chromewebstore\.google\.com\//.test(storeUrl)) throw new Error('brand.config.json: urls.store must be the Chrome Web Store listing');
+const version = pkg.version;
 const tokens = {
   name: brand.name,
   storeTitle: brand.storeTitle,
@@ -61,8 +49,7 @@ const tokens = {
   developer: brand.developer.name,
   developerUrl: brand.developer.url,
   version,
-  zip: zip ? `downloads/${zip}` : '#install',
-  zipSize,
+  storeUrl,
   year: String(new Date().getFullYear()),
   // Automated tests behind a release, rounded down (see docs/TESTING.md).
   tests: '900',
@@ -262,6 +249,8 @@ function homeData(html) {
       operatingSystem: 'Chrome',
       softwareVersion: version,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      installUrl: storeUrl,
+      downloadUrl: storeUrl,
       author: { '@type': 'Person', name: brand.developer.name, url: brand.developer.url },
       publisher,
     },
@@ -309,7 +298,7 @@ if (posts.length > 0) {
 const entries = pages.map((page) => `  <url>\n    <loc>${escapeHtml(page.loc)}</loc>\n    <lastmod>${page.lastmod}</lastmod>\n    <priority>${page.priority}</priority>\n  </url>`);
 await fs.writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`);
 await fs.writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
-console.log(`[website] built ${path.relative(process.cwd(), out) || '.'}/ (${pages.length} pages, ${posts.length} posts, download: ${zip || 'none'})`);
+console.log(`[website] built ${path.relative(process.cwd(), out) || '.'}/ (${pages.length} pages, ${posts.length} posts)`);
 
 if (process.argv.includes('--serve')) {
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.zip': 'application/zip', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json', '.xml': 'application/xml' };

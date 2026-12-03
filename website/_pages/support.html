@@ -1,20 +1,15 @@
 <!-- {"title": "Support", "heading": "Support", "description": "Install, update and troubleshoot Rowlio: step-by-step setup, fixes for common problems and how to get help."} -->
 <h2>Install {{name}}</h2>
 <ol>
-  <li><a href="/{{zip}}" download>Download {{name}} v{{version}}</a> ({{zipSize}}) and unzip it to a folder you will keep.</li>
-  <li>In Chrome, open <code>chrome://extensions</code>.</li>
-  <li>Switch on <strong>Developer mode</strong> in the top right corner.</li>
-  <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
+  <li>Open <a href="{{storeUrl}}" target="_blank" rel="noopener">{{name}} in the Chrome Web Store</a>.</li>
+  <li>Click <strong>Add to Chrome</strong>, then <strong>Add extension</strong> to confirm.</li>
   <li>Click the puzzle icon in the toolbar and pin {{name}}.</li>
 </ol>
 <p>Then open any web page and click the {{name}} icon.</p>
 
 <h2>Update to a new version</h2>
-<ol>
-  <li>Download the new archive and unzip it over the old folder, replacing its files.</li>
-  <li>Open <code>chrome://extensions</code> and click the reload arrow on the {{name}} card.</li>
-</ol>
-<p>Saved projects, recipes and settings are kept, as long as you update the same folder instead of removing the extension first.</p>
+<p>Chrome updates extensions from the Chrome Web Store automatically, usually within a few hours of a release. To update straight away, open <code>chrome://extensions</code>, switch on <strong>Developer mode</strong> and click <strong>Update</strong>. Your installed version is shown under Help &amp; About in the extension.</p>
+<p>Saved projects, recipes and settings are kept across updates.</p>
 
 <h2>Troubleshooting</h2>
 <details><summary>{{name}} says it cannot read this page</summary><p>Chrome does not allow any extension to run on its own pages (addresses starting with <code>chrome://</code>), on the Chrome Web Store and on a few other protected pages. Open an ordinary web page and try again.</p></details>
