@@ -22,7 +22,7 @@ test.describe('website', () => {
       expect(html, page).not.toMatch(/\{\{&?\w+\}\}/);
       expect(html, page).toContain('A Product of <a');
       expect(html, page).toContain('href="https://www.uniquelabs.org"');
-      expect(html, page).toContain('href="https://t.me/igfrostt"');
+      expect(html, page).toContain('href="https://www.shahriarahmed.net"');
       // Nothing is loaded from other origins: no trackers, CDNs or web fonts.
       // (The canonical link names this site's own address and loads nothing.)
       expect(html.replace(/<link rel="canonical"[^>]*>/g, ''), page).not.toMatch(/<(script|link|img)[^>]+(src|href)="https?:/);
@@ -150,7 +150,7 @@ test.describe('website', () => {
 
     const footer = page.locator('footer');
     await expect(footer).toContainText('© 2026 Unique Labs. A Product of Unique Labs. Developed by Shahriar Ahmed.');
-    await expect(footer.getByRole('link', { name: 'Shahriar Ahmed' })).toHaveAttribute('href', 'https://t.me/igfrostt');
+    await expect(footer.getByRole('link', { name: 'Shahriar Ahmed' })).toHaveAttribute('href', 'https://www.shahriarahmed.net');
 
     // Interactions: step tabs swap the screenshot, the sound switch remembers its state.
     await page.getByRole('tab', { name: /Export/ }).click();

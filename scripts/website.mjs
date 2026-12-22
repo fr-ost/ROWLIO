@@ -47,6 +47,8 @@ const tokens = {
   siteUrl,
   copyright: brand.copyright,
   developer: brand.developer.name,
+  // The developer's name links to their website; the contact page keeps the Telegram profile.
+  developerSite: brand.urls.developerSite,
   developerUrl: brand.developer.url,
   version,
   storeUrl,
@@ -251,7 +253,7 @@ function homeData(html) {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       installUrl: storeUrl,
       downloadUrl: storeUrl,
-      author: { '@type': 'Person', name: brand.developer.name, url: brand.developer.url },
+      author: { '@type': 'Person', name: brand.developer.name, url: brand.urls.developerSite },
       publisher,
     },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: brand.name, url: `${siteUrl}/`, inLanguage: 'en', publisher },
